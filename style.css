@@ -101,8 +101,10 @@ ol{list-style:none;margin:0;padding:0}
 #tracks [aria-pressed=true] i{width:18px;height:20px;border:0;background:linear-gradient(90deg,var(--r) 36%,#0000 36% 64%,var(--r) 64%)}
 #tracks span{margin-left:auto;flex:none;font:600 14px "Libre Franklin",sans-serif}
 #scope{width:100%;height:92px;margin-top:14px;background:var(--k)}
-#bars{display:grid;grid-template-columns:repeat(16,1fr);gap:3px;margin:4px 0 16px}
+#bars{display:grid;grid-template-columns:repeat(var(--n,11),1fr);gap:3px;margin:4px 0 16px}
 #bars button{height:44px;border:0;padding:0;background:linear-gradient(#0000 12px,#1412113d 12px 32px,#0000 32px);cursor:pointer}
+#bars button.tall{background:linear-gradient(#0000 4px,#14121166 4px 32px,#0000 32px)}
+#bars button.tall.on{background:linear-gradient(#0000 4px,var(--r) 4px 32px,#0000 32px)}
 #bars button.on{background:linear-gradient(#0000 12px,var(--r) 12px 32px,#0000 32px)}
 .stems{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
 .stems button,#sizes label{min-height:46px;padding:8px 16px;border:3px solid var(--k);background:none;color:var(--k);font:800 16px "Libre Franklin",sans-serif;cursor:pointer}

@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <title>The Screaming Jenny</title>
-<meta name="claude:search" content="Animated demo website for The Screaming Jenny, a stoner rock and groove band. Visitors play four synthesized riffs and mute the parts, hold a button to make the poster face scream, scroll tour dates painted on a freight train, read the ghost story behind the name and look at a shirt. Torn black, bone, red and ochre screenprint style. Band site, music landing page, gig poster.">
+<meta name="claude:search" content="Animated demo website for The Screaming Jenny, a stoner rock and groove band. Visitors play four full-band songs and mute the parts, hold a button to make the poster face scream, scroll tour dates painted on a freight train, read the ghost story behind the name and look at a shirt. Torn black, bone, red and ochre screenprint style. Band site, music landing page, gig poster.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Alfa+Slab+One&family=Anton&family=Bevan&family=Holtwood+One+SC&family=Libre+Franklin:wght@400;600;800&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 
@@ -50,14 +50,14 @@
     <div class="player">
       <ol id="tracks"></ol>
       <canvas id="scope" aria-hidden="true"></canvas>
-      <div id="bars" role="group" aria-label="Jump to a bar"></div>
+      <div id="bars" role="group" aria-label="Jump to a part of the song"></div>
       <div class="stems" role="group" aria-label="Turn parts on or off">
         <button type="button" data-s="gtr" aria-pressed="true">Guitar</button>
         <button type="button" data-s="bass" aria-pressed="true">Bass</button>
         <button type="button" data-s="drum" aria-pressed="true">Drums</button>
-        <button type="button" data-s="horn" aria-pressed="true">Train horn</button>
+        <button type="button" data-s="lead" aria-pressed="true">Lead</button>
       </div>
-      <p class="note">Sample songs. Your browser is playing every note live, so tap a part to drop it out of the mix.</p>
+      <p class="note">Sample songs, made with recorded drums, electric guitar and bass. Tap a part to drop it out of the mix.</p>
     </div>
   </div>
 </div></div>
@@ -130,8 +130,9 @@
 </footer>
 <div id="toast" role="status"></div>
 
-<script src="audio.js"></script>
-<script src="app.js"></script>
+<script src="songs.js?v=2"></script>
+<script src="audio.js?v=2"></script>
+<script src="app.js?v=2"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>

@@ -107,12 +107,13 @@ function rollTrain() {
 /* ---------- player ---------- */
 const tr = $('#tracks'), bars = $('#bars');
 tr.innerHTML = Band.songs.map((s, i) => `<li><button type="button" data-i="${i}" aria-pressed="false"><i></i>${s.name}<span>${s.bpm} bpm</span></button></li>`).join('');
-bars.innerHTML = Array.from({ length: Band.BARS }, (_, i) => `<button type="button" data-b="${i}" aria-label="Bar ${i + 1}"></button>`).join('');
+let shown = -1; const drawBars = i => { if (i === shown) return; shown = i; const p = Band.parts(i); bars.style.setProperty('--n', p.length); bars.innerHTML = p.map((k, j) => `<button type="button" data-b="${j}" class="${k === 'Chorus' || k === 'Solo' ? 'tall' : ''}" title="${k}" aria-label="Part ${j + 1}, ${k}"></button>`).join(''); };
+drawBars(0); Band.onfail(() => toast("That song didn't load. Check your connection and try again."));
 let last = 0;
 Band.onchange(() => {
-  const c = Band.cur; if (c >= 0) last = c;
+  const c = Band.cur; if (c >= 0) { last = c; drawBars(c); }
   tr.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', i === c));
-  $('#record').classList.toggle('playing', c >= 0); $('#navplay').textContent = c < 0 ? 'Play a riff' : 'Stop the riff';
+  $('#record').classList.toggle('playing', c >= 0 && !Band.loading); $('#navplay').textContent = Band.loading ? 'Loading' : c < 0 ? 'Play a riff' : 'Stop the riff';
 });
 const toggle = i => Band.cur === i ? Band.stop() : Band.start(i);
 tr.onclick = e => { const b = e.target.closest('button'); if (b) toggle(+b.dataset.i); };
